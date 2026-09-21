@@ -27,15 +27,11 @@ import java.util.List;
 import com.macuguita.spanishdelight.SpanishDelightRefabricated;
 import com.macuguita.spanishdelight.reg.SDBlocks;
 import com.macuguita.spanishdelight.utils.SDTags;
+import vectorwing.farmersdelight.common.registry.ModBiomeModifiers;
+import vectorwing.farmersdelight.common.world.feature.InOrderFeature;
+import vectorwing.farmersdelight.common.world.filter.BiomeTagFilter;
 
 import net.minecraft.core.Holder;
-import net.minecraft.tags.BiomeTags;
-import net.minecraft.world.level.levelgen.placement.RarityFilter;
-
-import vectorwing.farmersdelight.common.registry.ModBiomeFeatures;
-import vectorwing.farmersdelight.common.registry.ModBiomeModifiers;
-import vectorwing.farmersdelight.common.world.configuration.InOrderFeatureConfiguration;
-
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.Vec3i;
@@ -43,40 +39,39 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.valueproviders.TrapezoidInt;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConfiguration;
+import net.minecraft.world.level.levelgen.feature.SimpleBlockFeature;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.levelgen.placement.BiomeFilter;
 import net.minecraft.world.level.levelgen.placement.BlockPredicateFilter;
 import net.minecraft.world.level.levelgen.placement.CountPlacement;
 import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
+import net.minecraft.world.level.levelgen.placement.OffsetPlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;
-import net.minecraft.world.level.levelgen.placement.RandomOffsetPlacement;
+import net.minecraft.world.level.levelgen.placement.RarityFilter;
 
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 
-import vectorwing.farmersdelight.common.world.filter.BiomeTagFilter;
-
 public class SDWorldgen {
 
-	public static final ResourceKey<ConfiguredFeature<?, ?>> WILD_GARLIC_CONFIGURED = registerConfiguredFeature("wild_garlic");
-	public static final ResourceKey<ConfiguredFeature<?, ?>> WILD_RED_PEPPER_CONFIGURED = registerConfiguredFeature("wild_red_pepper");
-	public static final ResourceKey<ConfiguredFeature<?, ?>> WILD_GREEN_PEPPER_CONFIGURED = registerConfiguredFeature("wild_green_pepper");
+	public static final ResourceKey<Feature> WILD_GARLIC_CONFIGURED = registerConfiguredFeature("wild_garlic");
+	public static final ResourceKey<Feature> WILD_RED_PEPPER_CONFIGURED = registerConfiguredFeature("wild_red_pepper");
+	public static final ResourceKey<Feature> WILD_GREEN_PEPPER_CONFIGURED = registerConfiguredFeature("wild_green_pepper");
 
 	public static final ResourceKey<PlacedFeature> WILD_GARLIC_PLACED = registerPlacedFeature("wild_garlic");
 	public static final ResourceKey<PlacedFeature> WILD_RED_PEPPER_PLACED = registerPlacedFeature("wild_red_pepper");
 	public static final ResourceKey<PlacedFeature> WILD_GREEN_PEPPER_PLACED = registerPlacedFeature("wild_green_pepper");
 
-	private static ResourceKey<ConfiguredFeature<?, ?>> registerConfiguredFeature(String id) {
-		return ResourceKey.create(Registries.CONFIGURED_FEATURE, SpanishDelightRefabricated.id(id));
+	private static ResourceKey<Feature> registerConfiguredFeature(String id) {
+		return ResourceKey.create(Registries.FEATURE, SpanishDelightRefabricated.id(id));
 	}
 
 	private static ResourceKey<PlacedFeature> registerPlacedFeature(String id) {
@@ -94,14 +89,14 @@ public class SDWorldgen {
 				GenerationStep.Decoration.VEGETAL_DECORATION, WILD_RED_PEPPER_PLACED);
 	}
 
-	public static void bootstrapConfiguredFeatures(BootstrapContext<ConfiguredFeature<?, ?>> context) {
+	public static void bootstrapConfiguredFeatures(BootstrapContext<Feature> context) {
 		registerPatch(context, WILD_GARLIC_CONFIGURED, SDBlocks.WILD_GARLIC);
 		registerPatch(context, WILD_GREEN_PEPPER_CONFIGURED, SDBlocks.WILD_GREEN_PEPPER);
 		registerPatch(context, WILD_RED_PEPPER_CONFIGURED, SDBlocks.WILD_RED_PEPPER);
 	}
 
 	public static void bootstrapPlacedFeatures(BootstrapContext<PlacedFeature> context) {
-		HolderGetter<ConfiguredFeature<?, ?>> configured = context.lookup(Registries.CONFIGURED_FEATURE);
+		HolderGetter<Feature> configured = context.lookup(Registries.FEATURE);
 
 		PlacementUtils.register(context, WILD_GARLIC_PLACED,
 				configured.getOrThrow(WILD_GARLIC_CONFIGURED),
@@ -121,14 +116,14 @@ public class SDWorldgen {
 
 	private static List<PlacementModifier> wildPatchPlacement() {
 		return List.of(
-				RandomOffsetPlacement.of(
+				OffsetPlacement.of(
 						TrapezoidInt.of(-4, 4, 0),
 						TrapezoidInt.of(-3, 3, 0)
 				),
 				BlockPredicateFilter.forPredicate(
 						BlockPredicate.allOf(
 								BlockPredicate.matchesBlocks(Blocks.AIR),
-								BlockPredicate.matchesTag(new Vec3i(0, -1, 0), BlockTags.DIRT)
+								BlockPredicate.matchesTag(new Vec3i(0, -1, 0), BlockTags.SUBSTRATE_OVERWORLD)
 						)
 				)
 		);
@@ -146,35 +141,26 @@ public class SDWorldgen {
 	}
 
 	private static void registerPatch(
-			BootstrapContext<ConfiguredFeature<?, ?>> ctx,
-			ResourceKey<ConfiguredFeature<?, ?>> key,
+			BootstrapContext<Feature> ctx,
+			ResourceKey<Feature> key,
 			Block plantBlock
 	) {
 		ctx.register(key,
-				new ConfiguredFeature<>(
-						ModBiomeFeatures.IN_ORDER.get(),
-						new InOrderFeatureConfiguration(
-								HolderSet.direct(
-										Holder.direct(new PlacedFeature(
-												Holder.direct(new ConfiguredFeature<>(
-														Feature.SIMPLE_BLOCK,
-														new SimpleBlockConfiguration(
-																BlockStateProvider.simple(plantBlock)
-														)
-												)),
-												wildPatchPlacement()
+				new InOrderFeature(
+						HolderSet.direct(
+								Holder.direct(new PlacedFeature(
+										Holder.direct(new SimpleBlockFeature(
+												BlockStateProvider.holderOf(plantBlock)
 										)),
+										wildPatchPlacement()
+								)),
 
-										Holder.direct(new PlacedFeature(
-												Holder.direct(new ConfiguredFeature<>(
-														Feature.SIMPLE_BLOCK,
-														new SimpleBlockConfiguration(
-																BlockStateProvider.simple(Blocks.SHORT_GRASS)
-														)
-												)),
-												wildPatchPlacement()
-										))
-								)
+								Holder.direct(new PlacedFeature(
+										Holder.direct(new SimpleBlockFeature(
+												BlockStateProvider.holderOf(Blocks.SHORT_GRASS)
+										)),
+										wildPatchPlacement()
+								))
 						)
 				)
 		);

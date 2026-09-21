@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "spanishdelight:fried_squid_ring"
+        "recipes": "spanishdelight:fried_squid_ring"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

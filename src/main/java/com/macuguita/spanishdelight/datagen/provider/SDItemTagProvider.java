@@ -27,12 +27,10 @@ import java.util.concurrent.CompletableFuture;
 import com.macuguita.spanishdelight.reg.id.SDBlockItemIds;
 import com.macuguita.spanishdelight.reg.id.SDItemIds;
 import com.macuguita.spanishdelight.utils.SDTags;
-
-import net.minecraft.tags.ItemTags;
-
 import vectorwing.farmersdelight.common.tag.CommonTags;
 
 import net.minecraft.core.HolderLookup;
+import net.minecraft.tags.ItemTags;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;

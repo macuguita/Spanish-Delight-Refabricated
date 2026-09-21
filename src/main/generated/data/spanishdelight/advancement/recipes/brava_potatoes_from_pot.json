@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "spanishdelight:brava_potatoes_from_pot"
+        "recipes": "spanishdelight:brava_potatoes_from_pot"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

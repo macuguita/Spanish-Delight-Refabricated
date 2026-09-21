@@ -39,7 +39,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "spanishdelight:spanish_tortilla_from_pot"
+        "recipes": "spanishdelight:spanish_tortilla_from_pot"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

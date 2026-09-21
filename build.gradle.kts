@@ -1,5 +1,5 @@
 plugins {
-    id("net.fabricmc.fabric-loom").version("1.16-SNAPSHOT")
+    id("net.fabricmc.fabric-loom").version("1.18-SNAPSHOT")
     id("maven-publish")
     id("me.modmuss50.mod-publish-plugin").version("2.0.1")
     id("co.uzzu.dotenv.gradle") version "4.0.0"
@@ -7,29 +7,18 @@ plugins {
 
 loom {
     runs {
-        register("datagen") {
-            client()
-            name = "Data Generation"
-
-            vmArg("-Dfabric-api.datagen")
-            vmArg("-Dfabric-api.datagen.modid=${BuildConfig.modId}")
-            vmArg("-Dfabric-api.datagen.output-dir=${project.file("src/main/generated")}")
-            runDir("build/datagen")
-
-            ideConfigGenerated(true)
-        }
         configureEach {
             if (name == "server") {
-                vmArg("-Dfabric-tag-conventions-v2.missingTagTranslationWarning=VERBOSE")
+                jvmArguments.add("-Dfabric-tag-conventions-v2.missingTagTranslationWarning=VERBOSE")
             }
         }
     }
 }
 
-sourceSets {
-    main {
-        resources.srcDir("src/main/generated")
-        resources.exclude(".cache")
+fabricApi {
+    configureDataGeneration {
+        outputDirectory = file("$rootDir/src/main/generated")
+        client = true
     }
 }
 

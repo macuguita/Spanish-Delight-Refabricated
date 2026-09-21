@@ -26,26 +26,27 @@ import java.util.concurrent.CompletableFuture;
 
 import com.macuguita.spanishdelight.reg.SDItems;
 import com.macuguita.spanishdelight.utils.SDTags;
-
-import net.minecraft.world.item.crafting.CookingBookCategory;
-
 import vectorwing.farmersdelight.common.crafting.CookingPotBookCategory;
 import vectorwing.farmersdelight.common.tag.CommonTags;
+import vectorwing.farmersdelight.data.Recipes;
 import vectorwing.farmersdelight.data.builder.CookingPotRecipeBuilder;
 import vectorwing.farmersdelight.data.builder.CuttingBoardRecipeBuilder;
 
+import net.minecraft.advancements.Advancement;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
-import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
@@ -67,11 +68,12 @@ public class SDRecipeProvider extends FabricRecipeProvider {
 	}
 
 	@Override
-	protected RecipeProvider createRecipeProvider(HolderLookup.Provider wrapperLookup, RecipeOutput recipeExporter) {
-		final HolderGetter<Item> itemLookup = wrapperLookup.lookupOrThrow(Registries.ITEM);
-		return new RecipeProvider(wrapperLookup, recipeExporter) {
+	protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries, BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements) {
+		final HolderGetter<Item> itemLookup = registries.lookupOrThrow(Registries.ITEM);
+		return new RecipeProvider(recipes, advancements) {
 			@Override
 			public void buildRecipes() {
+				Recipes.recipeContext = recipes; // FIX ME: https://github.com/MehVahdJukaar/FarmersDelightRefabricated/blob/3146e1c13212982aa4a281000debdb577741c2bf/src/main/java/vectorwing/farmersdelight/data/Recipes.java#L20
 				ShapelessRecipeBuilder.shapeless(BuiltInRegistries.ITEM, RecipeCategory.FOOD, SDItems.GAZPACHO)
 						.requires(Ingredient.of(itemLookup.getOrThrow(CommonTags.Items.CROPS_TOMATO)))
 						.requires(Ingredient.of(itemLookup.getOrThrow(SDTags.Items.GARLIC)))
@@ -80,23 +82,23 @@ public class SDRecipeProvider extends FabricRecipeProvider {
 						.requires(Items.BOWL)
 						.unlockedBy(getHasName(vectorwing.farmersdelight.common.registry.ModItems.TOMATO.get()), has(vectorwing.farmersdelight.common.registry.ModItems.TOMATO.get()))
 						.unlockedBy(getHasName(SDItems.GARLIC), has(SDItems.GARLIC))
-						.save(recipeExporter);
+						.save(output);
 				ShapelessRecipeBuilder.shapeless(BuiltInRegistries.ITEM, RecipeCategory.FOOD, SDItems.PANTUMACA)
 						.requires(Ingredient.of(itemLookup.getOrThrow(CommonTags.Items.CROPS_TOMATO)))
 						.requires(Ingredient.of(itemLookup.getOrThrow(ConventionalItemTags.BREAD_FOODS)))
 						.unlockedBy(getHasName(vectorwing.farmersdelight.common.registry.ModItems.TOMATO.get()), has(vectorwing.farmersdelight.common.registry.ModItems.TOMATO.get()))
 						.unlockedBy(getHasName(Items.BREAD), has(Items.BREAD))
-						.save(recipeExporter);
+						.save(output);
 
 				SimpleCookingRecipeBuilder.smelting(Ingredient.of(SDItems.SQUID_RING), RecipeCategory.FOOD, CookingBookCategory.FOOD, SDItems.FRIED_SQUID_RING, 0.35F, 200)
 						.unlockedBy(getHasName(SDItems.SQUID_RING), has(SDItems.SQUID_RING))
-						.save(recipeExporter);
+						.save(output);
 				SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(SDItems.SQUID_RING), RecipeCategory.FOOD, SDItems.FRIED_SQUID_RING, 0.35F, 200 * 3)
 						.unlockedBy(getHasName(SDItems.SQUID_RING), has(SDItems.SQUID_RING))
-						.save(recipeExporter, SDItems.FRIED_SQUID_RING + "_from_campfire");
+						.save(output, SDItems.FRIED_SQUID_RING + "_from_campfire");
 				SimpleCookingRecipeBuilder.smoking(Ingredient.of(SDItems.SQUID_RING), RecipeCategory.FOOD, SDItems.FRIED_SQUID_RING, 0.35F, 200 / 2)
 						.unlockedBy(getHasName(SDItems.SQUID_RING), has(SDItems.SQUID_RING))
-						.save(recipeExporter, SDItems.FRIED_SQUID_RING + "_from_smoker");
+						.save(output, SDItems.FRIED_SQUID_RING + "_from_smoker");
 
 				CookingPotRecipeBuilder.cookingPotRecipe(BuiltInRegistries.ITEM, SDItems.BRAVA_POTATOES, 1, NORMAL_COOKING, MEDIUM_EXP, Items.BOWL)
 						.addIngredient(SDItems.SLICED_POTATO)
@@ -104,7 +106,7 @@ public class SDRecipeProvider extends FabricRecipeProvider {
 						.addIngredient(SDItems.PAPRIKA)
 						.unlockedByItems(getHasName(SDItems.SLICED_POTATO), SDItems.SLICED_POTATO)
 						.setRecipeBookCategory(CookingPotBookCategory.MEALS)
-						.build(recipeExporter, SDItems.BRAVA_POTATOES + "_from_pot");
+						.build(output, SDItems.BRAVA_POTATOES + "_from_pot");
 
 				CookingPotRecipeBuilder.cookingPotRecipe(BuiltInRegistries.ITEM, SDItems.CHURRO, 3, NORMAL_COOKING, MEDIUM_EXP)
 						.addIngredient(Ingredient.of(itemLookup.getOrThrow(ConventionalItemTags.WHEAT_CROPS)))
@@ -122,7 +124,7 @@ public class SDRecipeProvider extends FabricRecipeProvider {
 						.unlockedByItems(getHasName(Items.SUGAR), Items.SUGAR)
 						.unlockedByItems(getHasName(Items.WATER_BUCKET), Items.WATER_BUCKET)
 						.setRecipeBookCategory(CookingPotBookCategory.MISC)
-						.build(recipeExporter, SDItems.CHURRO + "_from_pot");
+						.build(output, SDItems.CHURRO + "_from_pot");
 
 				CookingPotRecipeBuilder.cookingPotRecipe(BuiltInRegistries.ITEM, SDItems.CROQUETTES, 1, NORMAL_COOKING, MEDIUM_EXP)
 						.addIngredient(vectorwing.farmersdelight.common.registry.ModItems.HAM.get())
@@ -141,7 +143,7 @@ public class SDRecipeProvider extends FabricRecipeProvider {
 						.unlockedByItems(getHasName(Items.EGG), Items.EGG, Items.BROWN_EGG, Items.BLUE_EGG)
 						.unlockedByItems(getHasName(Items.BREAD), Items.BREAD)
 						.setRecipeBookCategory(CookingPotBookCategory.MISC)
-						.build(recipeExporter, SDItems.CROQUETTES + "_from_pot");
+						.build(output, SDItems.CROQUETTES + "_from_pot");
 
 				CookingPotRecipeBuilder.cookingPotRecipe(BuiltInRegistries.ITEM, SDItems.PAELLA, 1, SLOW_COOKING, LARGE_EXP, Items.BOWL)
 						.addIngredient(Items.RABBIT)
@@ -157,7 +159,7 @@ public class SDRecipeProvider extends FabricRecipeProvider {
 						.unlockedByItems(getHasName(SDItems.GREEN_BEAN), SDItems.GREEN_BEAN)
 						.unlockedByItems(getHasName(SDItems.GARLIC), SDItems.GARLIC)
 						.setRecipeBookCategory(CookingPotBookCategory.MEALS)
-						.build(recipeExporter, SDItems.PAELLA + "_from_pot");
+						.build(output, SDItems.PAELLA + "_from_pot");
 
 				CookingPotRecipeBuilder.cookingPotRecipe(BuiltInRegistries.ITEM, SDItems.PIL_PIL_COD, 1, SLOW_COOKING, LARGE_EXP, Items.BOWL)
 						.addIngredient(SDItems.GREEN_PEPPER)
@@ -169,7 +171,7 @@ public class SDRecipeProvider extends FabricRecipeProvider {
 						.unlockedByItems(getHasName(SDItems.SLICED_POTATO), SDItems.SLICED_POTATO)
 						.unlockedByItems(getHasName(SDItems.GARLIC), SDItems.GARLIC)
 						.setRecipeBookCategory(CookingPotBookCategory.MEALS)
-						.build(recipeExporter, SDItems.PIL_PIL_COD + "_from_pot");
+						.build(output, SDItems.PIL_PIL_COD + "_from_pot");
 
 				CookingPotRecipeBuilder.cookingPotRecipe(BuiltInRegistries.ITEM, SDItems.SPANISH_TORTILLA, 1, NORMAL_COOKING, LARGE_EXP)
 						.addIngredient(SDItems.SLICED_POTATO)
@@ -182,14 +184,14 @@ public class SDRecipeProvider extends FabricRecipeProvider {
 						.unlockedByItems(getHasName(SDItems.SLICED_ONION), SDItems.SLICED_ONION)
 						.unlockedByItems(getHasName(Items.EGG), Items.EGG, Items.BROWN_EGG, Items.BLUE_EGG)
 						.setRecipeBookCategory(CookingPotBookCategory.MEALS)
-						.build(recipeExporter, SDItems.SPANISH_TORTILLA + "_from_pot");
+						.build(output, SDItems.SPANISH_TORTILLA + "_from_pot");
 
 				CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(vectorwing.farmersdelight.common.registry.ModItems.ONION.get()), Ingredient.of(itemLookup.getOrThrow(CommonTags.Items.TOOLS_KNIFE)), SDItems.SLICED_ONION, 3)
-						.build(recipeExporter, SDItems.SLICED_ONION + "_from_board");
+						.build(output, SDItems.SLICED_ONION + "_from_board");
 				CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(Items.POTATO), Ingredient.of(itemLookup.getOrThrow(CommonTags.Items.TOOLS_KNIFE)), SDItems.SLICED_POTATO, 3)
-						.build(recipeExporter, SDItems.SLICED_POTATO + "_from_board");
+						.build(output, SDItems.SLICED_POTATO + "_from_board");
 				CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(SDItems.RED_PEPPER), Ingredient.of(itemLookup.getOrThrow(CommonTags.Items.TOOLS_KNIFE)), SDItems.PAPRIKA, 3)
-						.build(recipeExporter, SDItems.PAPRIKA + "_from_board");
+						.build(output, SDItems.PAPRIKA + "_from_board");
 			}
 		};
 	}

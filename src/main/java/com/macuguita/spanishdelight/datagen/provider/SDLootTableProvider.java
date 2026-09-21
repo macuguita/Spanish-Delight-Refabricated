@@ -23,11 +23,10 @@
 package com.macuguita.spanishdelight.datagen.provider;
 
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
 
 import com.macuguita.spanishdelight.reg.SDBlocks;
 import com.macuguita.spanishdelight.reg.SDItems;
-
-import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 
 import net.minecraft.advancements.predicates.StatePropertiesPredicate;
 import net.minecraft.core.HolderLookup;
@@ -36,47 +35,42 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.PotatoBlock;
+import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
-import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+import net.minecraft.world.level.storage.loot.predicates.MatchBlock;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootSubProvider;
 
 public class SDLootTableProvider extends FabricBlockLootSubProvider {
 
+	private final CompletableFuture<HolderLookup.Provider> lookup;
+	private HolderLookup.Provider registries;
+
 	public SDLootTableProvider(FabricPackOutput dataOutput, CompletableFuture<HolderLookup.Provider> registryLookup) {
 		super(dataOutput, registryLookup);
+		this.lookup = registryLookup;
 	}
 
 	@Override
 	public void generate() {
-		HolderLookup.RegistryLookup<Enchantment> impl = this.registries.lookupOrThrow(Registries.ENCHANTMENT);
-		HolderLookup.RegistryLookup<Item> impl2 = this.registries.lookupOrThrow(Registries.ITEM);
-		add(SDBlocks.WILD_GARLIC, block -> wildCropDrops(block, SDItems.GARLIC, impl));
-		add(SDBlocks.WILD_RED_PEPPER, block -> wildCropDrops(block, SDItems.RED_PEPPER, impl));
-		add(SDBlocks.WILD_GREEN_PEPPER, block -> wildCropDrops(block, SDItems.GREEN_PEPPER, impl));
+		try {
+			this.registries = lookup.get();
+		} catch (InterruptedException | ExecutionException e) {
+			throw new RuntimeException(e);
+		}
+		HolderLookup.RegistryLookup<Enchantment> enchantmentLookup = this.registries.lookupOrThrow(Registries.ENCHANTMENT);
+		add(SDBlocks.WILD_GARLIC, block -> wildCropDrops(block, SDItems.GARLIC, enchantmentLookup));
+		add(SDBlocks.WILD_RED_PEPPER, block -> wildCropDrops(block, SDItems.RED_PEPPER, enchantmentLookup));
+		add(SDBlocks.WILD_GREEN_PEPPER, block -> wildCropDrops(block, SDItems.GREEN_PEPPER, enchantmentLookup));
 
-		LootItemCondition.Builder builder5 = LootItemBlockStatePropertyCondition.hasBlockStateProperties(SDBlocks.GREEN_BEAN_CROP)
-				.setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(PotatoBlock.AGE, 5));
-		this.add(
-				SDBlocks.GREEN_BEAN_CROP,
-				this.applyExplosionDecay(
-						SDBlocks.GREEN_BEAN_CROP,
-						LootTable.lootTable()
-								.withPool(LootPool.lootPool().add(LootItem.lootTableItem(SDItems.GREEN_BEAN)))
-								.withPool(
-										LootPool.lootPool()
-												.when(builder5)
-												.add(LootItem.lootTableItem(SDItems.GREEN_BEAN).apply(ApplyBonusCount.addBonusBinomialDistributionCount(impl.getOrThrow(Enchantments.FORTUNE), 0.5714286F, 3)))
-								)
-				)
-		);
+		add(SDBlocks.GREEN_BEAN_CROP, block -> createSeedlessCropDrops(block, SDItems.GREEN_BEAN, enchantmentLookup));
 	}
 
 	public LootTable.Builder wildCropDrops(Block drop, Item item, HolderLookup.RegistryLookup<Enchantment> impl) {
@@ -85,9 +79,24 @@ public class SDLootTableProvider extends FabricBlockLootSubProvider {
 				this.applyExplosionDecay(
 						drop,
 						LootItem.lootTableItem(item)
-								.apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 5.0F)))
+								.apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 5)))
 								.apply(ApplyBonusCount.addOreBonusCount(impl.getOrThrow(Enchantments.FORTUNE)))
 				)
 		);
+	}
+
+	protected LootTable.Builder createSeedlessCropDrops(Block block, Item cropItem, HolderLookup.RegistryLookup<Enchantment> registryLookup) {
+		LootItemCondition.Builder maxAgeCondition = hasBlockStateProperties(block, StatePropertiesPredicate.Builder.properties().hasProperty(CropBlock.AGE, CropBlock.MAX_AGE));
+		return this.applyExplosionDecay(block, LootTable.lootTable()
+				.withPool(LootPool.lootPool()
+						.add(LootItem.lootTableItem(cropItem)))
+				.withPool(LootPool.lootPool()
+						.when(maxAgeCondition)
+						.add(LootItem.lootTableItem(cropItem)
+								.apply(ApplyBonusCount.addBonusBinomialDistributionCount(registryLookup.getOrThrow(Enchantments.FORTUNE), 0.5714286F, 3)))));
+	}
+
+	private LootItemCondition.Builder hasBlockStateProperties(Block block, StatePropertiesPredicate.Builder builder) {
+		return MatchBlock.blockMatches(registries.lookupOrThrow(Registries.BLOCK), block, builder);
 	}
 }

@@ -43,7 +43,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "spanishdelight:pil_pil_cod_from_pot"
+        "recipes": "spanishdelight:pil_pil_cod_from_pot"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

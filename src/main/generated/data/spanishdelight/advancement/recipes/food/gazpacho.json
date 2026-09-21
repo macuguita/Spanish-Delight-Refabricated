@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "spanishdelight:gazpacho"
+        "recipes": "spanishdelight:gazpacho"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

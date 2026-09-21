@@ -29,7 +29,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "spanishdelight:croquettes_from_pot"
+        "recipes": "spanishdelight:croquettes_from_pot"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

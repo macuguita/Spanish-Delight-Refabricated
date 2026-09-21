@@ -25,14 +25,12 @@ package com.macuguita.spanishdelight.datagen.provider;
 import java.util.concurrent.CompletableFuture;
 
 import com.macuguita.spanishdelight.reg.id.SDBlockItemIds;
-
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
-
 import vectorwing.farmersdelight.common.tag.ModTags;
 
 import net.minecraft.core.HolderLookup;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 
 public class SDBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 

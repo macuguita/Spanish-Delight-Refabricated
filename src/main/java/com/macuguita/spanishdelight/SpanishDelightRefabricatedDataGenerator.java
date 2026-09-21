@@ -22,29 +22,26 @@
 
 package com.macuguita.spanishdelight;
 
+import java.util.concurrent.CompletableFuture;
+
+import com.macuguita.spanishdelight.datagen.SDVillagerTrades;
 import com.macuguita.spanishdelight.datagen.provider.SDBiomeTagProvider;
 import com.macuguita.spanishdelight.datagen.provider.SDBlockTagProvider;
-import com.macuguita.spanishdelight.datagen.SDVillagerTrades;
 import com.macuguita.spanishdelight.datagen.provider.SDItemTagProvider;
 import com.macuguita.spanishdelight.datagen.provider.SDLootTableProvider;
 import com.macuguita.spanishdelight.datagen.provider.SDModelProvider;
 import com.macuguita.spanishdelight.datagen.provider.SDRecipeProvider;
-
 import com.macuguita.spanishdelight.datagen.provider.SDVillagerTradesTagsProvider;
-
 import com.macuguita.spanishdelight.worldgen.SDWorldgen;
-
-import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
-
-import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricDynamicRegistryProvider;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
 
-import java.util.concurrent.CompletableFuture;
+import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
+import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricDynamicRegistryProvider;
 
 public class SpanishDelightRefabricatedDataGenerator implements DataGeneratorEntrypoint {
 
@@ -65,7 +62,7 @@ public class SpanishDelightRefabricatedDataGenerator implements DataGeneratorEnt
 	@Override
 	public void buildRegistry(RegistrySetBuilder registryBuilder) {
 		registryBuilder.add(Registries.VILLAGER_TRADE, SDVillagerTrades::bootstrap);
-		registryBuilder.add(Registries.CONFIGURED_FEATURE, SDWorldgen::bootstrapConfiguredFeatures);
+		registryBuilder.add(Registries.FEATURE, SDWorldgen::bootstrapConfiguredFeatures);
 		registryBuilder.add(Registries.PLACED_FEATURE, SDWorldgen::bootstrapPlacedFeatures);
 	}
 
@@ -78,7 +75,7 @@ public class SpanishDelightRefabricatedDataGenerator implements DataGeneratorEnt
 		@Override
 		protected void configure(HolderLookup.Provider registries, Entries entries) {
 			entries.addAll(registries.lookupOrThrow(Registries.VILLAGER_TRADE));
-			entries.addAll(registries.lookupOrThrow(Registries.CONFIGURED_FEATURE));
+			entries.addAll(registries.lookupOrThrow(Registries.FEATURE));
 			entries.addAll(registries.lookupOrThrow(Registries.PLACED_FEATURE));
 		}
 

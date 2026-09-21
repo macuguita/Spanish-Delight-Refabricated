@@ -27,34 +27,18 @@ import java.util.function.Function;
 import java.util.function.UnaryOperator;
 
 import com.macuguita.spanishdelight.SpanishDelightRefabricated;
-
 import com.macuguita.spanishdelight.reg.id.SDBlockItemIds;
 import com.macuguita.spanishdelight.reg.id.SDItemIds;
-
-import net.minecraft.references.BlockItemId;
-import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.item.SpawnEggItem;
-
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockBehaviour;
-
-import vectorwing.farmersdelight.common.block.WildCropBlock;
 import vectorwing.farmersdelight.common.item.ConsumableItem;
+import vectorwing.farmersdelight.common.registry.ModItems;
 
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.references.BlockItemId;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.level.block.Block;
-
-import vectorwing.farmersdelight.common.registry.ModItems;
 
 public final class SDItems {
 
@@ -120,7 +104,7 @@ public final class SDItems {
 	private static Item registerBlock(final BlockItemId id, final Block block, final Block... alternatives) {
 		Item item = registerBlock(id, block);
 
-		for(Block alternative : alternatives) {
+		for (Block alternative : alternatives) {
 			Item.BY_BLOCK.put(alternative, item);
 		}
 
@@ -132,7 +116,7 @@ public final class SDItems {
 	}
 
 	private static Item registerBlock(final BlockItemId id, final Block block, final BiFunction<Block, Item.Properties, Item> itemFactory, final Item.Properties properties) {
-		return registerItem(id.item(), (p) -> (Item)itemFactory.apply(block, p), properties.useBlockDescriptionPrefix().requiredFeatures(block.requiredFeatures()));
+		return registerItem(id.item(), (p) -> itemFactory.apply(block, p), properties.useBlockDescriptionPrefix().requiredFeatures(block.requiredFeatures()));
 	}
 
 	private static Item registerItem(final ResourceKey<Item> id, final Item.Properties properties) {

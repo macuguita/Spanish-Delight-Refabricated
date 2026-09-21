@@ -21,6 +21,6 @@
  */
 
 @NullMarked
-package com.macuguita.spanishdelight.item;
+package com.macuguita.spanishdelight.worldgen;
 
 import org.jspecify.annotations.NullMarked;

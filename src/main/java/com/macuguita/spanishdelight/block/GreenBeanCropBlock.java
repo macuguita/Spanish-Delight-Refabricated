@@ -22,7 +22,6 @@
 
 package com.macuguita.spanishdelight.block;
 
-import com.mojang.serialization.MapCodec;
 import com.macuguita.spanishdelight.reg.SDItems;
 
 import net.minecraft.world.level.ItemLike;
@@ -38,15 +37,9 @@ public class GreenBeanCropBlock extends CropBlock {
 
 	public static final int MAX_AGE = 5;
 	public static final IntegerProperty GREEN_BEAN_AGE = BlockStateProperties.AGE_5;
-	public static final MapCodec<GreenBeanCropBlock> CODEC = simpleCodec(GreenBeanCropBlock::new);
 
 	public GreenBeanCropBlock(BlockBehaviour.Properties settings) {
 		super(settings);
-	}
-
-	@Override
-	public MapCodec<GreenBeanCropBlock> codec() {
-		return CODEC;
 	}
 
 	@Override

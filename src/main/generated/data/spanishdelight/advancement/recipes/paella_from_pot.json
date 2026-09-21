@@ -63,7 +63,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "spanishdelight:paella_from_pot"
+        "recipes": "spanishdelight:paella_from_pot"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

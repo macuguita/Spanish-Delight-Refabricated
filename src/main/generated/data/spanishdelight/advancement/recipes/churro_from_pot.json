@@ -29,7 +29,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "spanishdelight:churro_from_pot"
+        "recipes": "spanishdelight:churro_from_pot"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

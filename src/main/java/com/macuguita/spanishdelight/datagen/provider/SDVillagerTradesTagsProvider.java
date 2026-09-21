@@ -22,21 +22,17 @@
 
 package com.macuguita.spanishdelight.datagen.provider;
 
+import java.util.concurrent.CompletableFuture;
+
 import com.macuguita.spanishdelight.datagen.SDVillagerTrades;
 
-import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
-
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.PackOutput;
-import net.minecraft.data.tags.VillagerTradesTagsProvider;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.VillagerTradeTags;
 import net.minecraft.world.item.trading.VillagerTrade;
 
-import java.util.concurrent.CompletableFuture;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 
 public class SDVillagerTradesTagsProvider extends FabricTagsProvider<VillagerTrade> {
 

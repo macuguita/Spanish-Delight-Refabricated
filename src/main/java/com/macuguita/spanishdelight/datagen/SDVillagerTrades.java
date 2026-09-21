@@ -22,9 +22,6 @@
 
 package com.macuguita.spanishdelight.datagen;
 
-import java.util.List;
-import java.util.Optional;
-
 import com.macuguita.spanishdelight.SpanishDelightRefabricated;
 import com.macuguita.spanishdelight.reg.SDItems;
 
@@ -64,136 +61,145 @@ public class SDVillagerTrades {
 	public static void bootstrap(final BootstrapContext<VillagerTrade> context) {
 		// FARMER 1
 		VillagerTrades.register(context, FARMER_1_EMERALD_GREEN_BEAM,
-				new VillagerTrade(
+				VillagerTrade.builder(
 						new TradeCost(Items.EMERALD, 1),
 						new ItemStackTemplate(SDItems.GREEN_BEAN, 10),
-						10, 8, 0.02F, Optional.empty(), List.of()
-				)
+						10, 8, 0.02F
+				).build()
 		);
 
 		// FARMER 2
 		VillagerTrades.register(context, FARMER_2_TOMATO_GARLIC,
-				new VillagerTrade(
+				VillagerTrade.builder(
 						new TradeCost(vectorwing.farmersdelight.common.registry.ModItems.TOMATO.get(), 15),
 						new ItemStackTemplate(SDItems.GARLIC, 5),
-						8, 8, 0.02F, Optional.empty(), List.of()
-				)
+						8, 8, 0.02F
+				).build()
 		);
 
 		VillagerTrades.register(context, FARMER_2_SLICED_POTATO_RED_PEPPER,
-				new VillagerTrade(
+				VillagerTrade.builder(
 						new TradeCost(SDItems.SLICED_POTATO, 24),
 						new ItemStackTemplate(SDItems.RED_PEPPER, 3),
-						8, 8, 0.02F, Optional.empty(), List.of()
-				)
+						8, 8, 0.02F
+				).build()
 		);
 
 		VillagerTrades.register(context, FARMER_2_RICE_GREEN_PEPPER,
-				new VillagerTrade(
+				VillagerTrade.builder(
 						new TradeCost(vectorwing.farmersdelight.common.registry.ModItems.RICE.get(), 27),
 						new ItemStackTemplate(SDItems.GREEN_PEPPER, 9),
-						8, 8, 0.02F, Optional.empty(), List.of()
-				)
+						8, 8, 0.02F
+				).build()
 		);
 
 		// FARMER 3
 		VillagerTrades.register(context, FARMER_3_GAZPACHO_GARLIC,
-				new VillagerTrade(
+				VillagerTrade.builder(
 						new TradeCost(SDItems.GAZPACHO, 1),
 						new ItemStackTemplate(SDItems.GARLIC, 20),
-						10, 8, 0.02F, Optional.empty(), List.of()
-				)
+						10, 8, 0.02F
+				).build()
 		);
 
 		VillagerTrades.register(context, FARMER_3_BRAVA_POTATOES_RED_PEPPER,
-				new VillagerTrade(
+				VillagerTrade.builder(
 						new TradeCost(SDItems.BRAVA_POTATOES, 1),
 						new ItemStackTemplate(SDItems.RED_PEPPER, 20),
-						10, 8, 0.02F, Optional.empty(), List.of()
-				)
+						10, 8, 0.02F
+				).build()
 		);
 
 		VillagerTrades.register(context, FARMER_3_PIL_PIL_COD_RED_PEPPER,
-				new VillagerTrade(
+				VillagerTrade.builder(
 						new TradeCost(SDItems.PIL_PIL_COD, 1),
 						new ItemStackTemplate(SDItems.RED_PEPPER, 20),
-						10, 8, 0.02F, Optional.empty(), List.of()
-				)
+						10, 8, 0.02F
+				).build()
 		);
 
 		// FARMER 4
 		VillagerTrades.register(context, FARMER_4_EMERALD_GARLIC,
-				new VillagerTrade(
+				VillagerTrade.builder(
 						new TradeCost(Items.EMERALD, 1),
 						new ItemStackTemplate(SDItems.GARLIC, 34),
-						6, 10, 0.15F, Optional.empty(), List.of()
-				)
+						6, 10, 0.15F
+				).build()
 		);
 
 		VillagerTrades.register(context, FARMER_4_EMERALD_RED_PEPPER,
-				new VillagerTrade(
+				VillagerTrade.builder(
 						new TradeCost(Items.EMERALD, 1),
 						new ItemStackTemplate(SDItems.RED_PEPPER, 34),
-						6, 10, 0.15F, Optional.empty(), List.of()
-				)
+						6, 10, 0.15F
+				).build()
 		);
 
 		VillagerTrades.register(context, FARMER_4_EMERALD_GREEN_PEPPER,
-				new VillagerTrade(
+				VillagerTrade.builder(
 						new TradeCost(Items.EMERALD, 1),
 						new ItemStackTemplate(SDItems.GREEN_PEPPER, 34),
-						6, 10, 0.15F, Optional.empty(), List.of()
-				)
+						6, 10, 0.15F
+				).build()
 		);
 
 		// FARMER 5
 		VillagerTrades.register(context, FARMER_5_EMERALD_GARLIC,
-				new VillagerTrade(
+				VillagerTrade.builder(
 						new TradeCost(Items.EMERALD, 6),
 						new ItemStackTemplate(SDItems.GARLIC, 64),
-						1, 15, 0.02F, Optional.empty(), List.of()
-				)
+						1, 15, 0.02F
+				).build()
 		);
 
 		VillagerTrades.register(context, FARMER_5_EMERALD_RED_PEPPER,
-				new VillagerTrade(
+				VillagerTrade.builder(
 						new TradeCost(Items.EMERALD, 6),
 						new ItemStackTemplate(SDItems.RED_PEPPER, 64),
-						1, 15, 0.02F, Optional.empty(), List.of()
-				)
+						1, 15, 0.02F
+				).build()
 		);
 
 		VillagerTrades.register(context, FARMER_5_EMERALD_GREEN_PEPPER,
-				new VillagerTrade(
+				VillagerTrade.builder(
 						new TradeCost(Items.EMERALD, 6),
 						new ItemStackTemplate(SDItems.GREEN_PEPPER, 64),
-						1, 15, 0.02F, Optional.empty(), List.of()
-				)
+						1, 15, 0.02F
+				).build()
 		);
 
 		// WANDERING TRADER
 		VillagerTrades.register(context, WANDERING_GARLIC_DIAMOND_KNIFE,
-				new VillagerTrade(
+				VillagerTrade.builder(
 						new TradeCost(SDItems.GARLIC, 64),
-						new ItemStackTemplate(vectorwing.farmersdelight.common.registry.ModItems.DIAMOND_KNIFE.get(), 1),
-						1, 12, 0.15F, Optional.empty(), List.of()
-				)
+						new ItemStackTemplate(
+								vectorwing.farmersdelight.common.registry.ModItems.DIAMOND_KNIFE.get(),
+								1
+						),
+						1, 12, 0.15F
+				).build()
 		);
 
 		VillagerTrades.register(context, WANDERING_RED_PEPPER_DIAMOND_KNIFE,
-				new VillagerTrade(
+				VillagerTrade.builder(
 						new TradeCost(SDItems.RED_PEPPER, 64),
-						new ItemStackTemplate(vectorwing.farmersdelight.common.registry.ModItems.DIAMOND_KNIFE.get(), 1),
-						1, 12, 0.15F, Optional.empty(), List.of()
-				)
+						new ItemStackTemplate(
+								vectorwing.farmersdelight.common.registry.ModItems.DIAMOND_KNIFE.get(),
+								1
+						),
+						1, 12, 0.15F
+				).build()
 		);
 
 		VillagerTrades.register(context, WANDERING_GREEN_PEPPER_DIAMOND_KNIFE,
-				new VillagerTrade(
+				VillagerTrade.builder(
 						new TradeCost(SDItems.GREEN_PEPPER, 64),
-						new ItemStackTemplate(vectorwing.farmersdelight.common.registry.ModItems.DIAMOND_KNIFE.get(), 1),
-						1, 12, 0.15F, Optional.empty(), List.of()
-				)
+						new ItemStackTemplate(
+								vectorwing.farmersdelight.common.registry.ModItems.DIAMOND_KNIFE.get(),
+								1
+						),
+						1, 12, 0.15F
+				).build()
 		);
 	}
 
