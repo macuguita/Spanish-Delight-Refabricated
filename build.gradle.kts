@@ -1,7 +1,7 @@
 plugins {
-    id("net.fabricmc.fabric-loom").version("1.18-SNAPSHOT")
+    id("net.fabricmc.fabric-loom").version("1.19-SNAPSHOT")
     id("maven-publish")
-    id("me.modmuss50.mod-publish-plugin").version("2.0.1")
+    id("me.modmuss50.mod-publish-plugin").version("2.2.1")
     id("co.uzzu.dotenv.gradle") version "4.0.0"
 }
 
